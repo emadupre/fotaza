@@ -38,7 +38,14 @@ app.use(async (req, res, next) => {
 
 app.use((req, res, next) => {
   res.locals.usuario = req.session.usuario || null;
+  res.locals.aviso = req.session.aviso || null;
   delete req.session.aviso;
+
+  const redirigir = res.redirect.bind(res);
+  res.redirect = (...args) => {
+    if (!req.session.aviso) return redirigir(...args);
+    req.session.save(() => redirigir(...args));
+  };
   next();
 });
 

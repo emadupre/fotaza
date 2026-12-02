@@ -1,69 +1,378 @@
-.card {
-  border: none;
-  border-radius: 12px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+:root {
+  --paper: #faf8f5;
+  --surface: #ffffff;
+  --ink: #1f1d1a;
+  --ink-soft: #5f5a52;
+  --ink-faint: #8f897f;
+  --line: #e8e3da;
+  --line-strong: #cfc8bb;
+  --wash: #f1eee8;
+  --accent: #a2512f;
+  --danger: #a8392b;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+
+  /* para el bootstrap */
+  --bs-body-bg: var(--paper);
+  --bs-body-bg-rgb: 250, 248, 245;
+  --bs-body-color: var(--ink);
+  --bs-body-color-rgb: 31, 29, 26;
+  --bs-body-font-family: var(--sans);
+  --bs-heading-color: var(--ink);
+  --bs-border-color: var(--line);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-link-color-rgb: 31, 29, 26;
+  --bs-link-hover-color-rgb: 162, 81, 47;
 }
 
-.card:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-.card-img-top{
-  border-radius: 12px 12px 0 0;
-  object-fit: cover;
+::selection {
+  background: rgba(162, 81, 47, 0.18);
 }
 
-.badge{
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:not(.btn):not(.nav-link):not(.dropdown-item):not(.navbar-brand):not(
+    .page-link
+  ):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.h1,
+.h2,
+.h3,
+.h4 {
+  font-family: var(--serif);
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-.btn{
-  border-radius: 8px;
-  font-weight: 500;
+h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
 }
-
-.btn-primary{
-  background-color: #0d6efd;
-  border-color: #0d6efd;
+h2 {
+  font-size: 1.9rem;
 }
-
-.btn-outline-primary:hover,
-.btn-outline-success:hover,
-.btn-outline-danger:hover,
-.btn-outline-warning:hover,
-.btn-outline-info:hover,
-.btn-outline-secondary:hover{
-  color: white;
-}
-
-/* alertas */
-.alert{
-  border-radius: 10px;
-}
-
-/* navbar*/
-.navbar{
-  border-bottom: 3px solid rgba(255, 255, 255, 0.2);
-}
-
-.navbar-brand{
+h3 {
   font-size: 1.5rem;
 }
 
-/* seccion de home */
-.home-section {
+.lead {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.text-warning {
+  color: var(--accent) !important;
+}
+
+hr {
+  border-color: var(--line-strong);
+  opacity: 1;
+}
+
+/* navbar */
+.site.nav {
+  --bs-navbar-color: var(--ink-soft);
+  --bs-navbar-hover-color: var(--ink);
+  --bs-navbar-active-color: var(--ink);
+  --bs-navbar-brand-color: var(--ink);
+  --bs-navbar-brand-hover-color: var(--accent);
+  --bs-navbar-toggler-border-color: var(--line-strong);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
   margin-bottom: 2rem;
 }
 
-.home-section h3 {
-  border-bottom: 2px solid #0d6efd;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.5rem;
-  display: inline-block;
+.site.nav .navbar-brand {
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.site.nav .nav-link {
+  font-size: 0.93rem;
+  padding-inline: 0.85rem;
+}
+
+.dropdown-menu {
+  --bs-dropdown-border-color: var(--line);
+  --bs-dropdown-border-radius: 8px;
+  --bs-dropdown-link-hover-bg: var(--wash);
+  --bs-dropdown-link-active-bg: var(--wash);
+  --bs-dropdown-link-active-color: var(--ink);
+  box-shadow: 0 10px 30px rgba(31, 29, 26, 0.08);
+  font-size: 0.93rem;
 }
 
 /* footer */
-footer{
-  border-top: 3px solid #0d6efd;
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* tarjeta de publicacion */
+.foto-marco {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.foto-marco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+.foto-marco:hover img {
+  opacity: 0.9;
+}
+
+.foto-etiqueta,
+.foto-cantidad {
+  position: absolute;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: rgba(31, 29, 26, 0.6);
+  color: #fff;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.foto-etiqueta {
+  top: 0.6rem;
+  left: 0.6rem;
+  text-transform: uppercase;
+}
+
+.foto-cantidad {
+  right: 0.6rem;
+  bottom: 0.6rem;
+}
+
+.foto-datos {
+  padding-top: 0.65rem;
+}
+
+.foto-titulo {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.foto-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.foto-meta a {
+  color: var(--ink-soft);
+}
+
+.foto-meta a:hover {
+  color: var(--accent);
+}
+
+.foto-puntaje {
+  white-space: nowrap;
+}
+
+.foto-votos,
+.foto-tags {
+  color: var(--ink-faint);
+}
+
+.foto-tags {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+}
+
+/* cards ya sea de colecciones, detalles, denuncias */
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--line);
+  --bs-card-border-radius: 8px;
+  --bs-card-inner-border-radius: 7px;
+  --bs-card-cap-bg: var(--wash);
+  box-shadow: none;
+}
+
+.shadow-sm {
+  box-shadow: none !important;
+}
+
+/* botones */
+.btn {
+  --bs-btn-border-radius: 6px;
+  --bs-btn-font-weight: 500;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #38342f;
+  --bs-btn-hover-border-color: #38342f;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #000;
+  --bs-btn-active-border-color: #000;
+  --bs-btn-focus-shadow-rgb: 31, 29, 26;
+  --bs-btn-disabled-bg: var(--ink);
+  --bs-btn-disabled-border-color: var(--ink);
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--wash);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--line);
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-focus-shadow-rgb: 31, 29, 26;
+  --bs-btn-disabled-color: var(--ink-faint);
+  --bs-btn-disabled-border-color: var(--line);
+}
+
+/* warning solo para el boton de favorito*/
+.btn-warning {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8a4326;
+  --bs-btn-hover-border-color: #8a4326;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #7a3b21;
+  --bs-btn-active-border-color: #7a3b21;
+}
+
+/*  rojo solo para lo destructivo */
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--danger);
+  --bs-btn-border-color: var(--danger);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8d2f23;
+  --bs-btn-hover-border-color: #8d2f23;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #7a281e;
+  --bs-btn-active-border-color: #7a281e;
+}
+
+.bt-outline-danger {
+  --bs-btn-color: var(--danger);
+  --bs-btn-border-color: #dcb9b3;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--danger);
+  --bs-btn-hover-border-color: var(--danger);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #8d2f23;
+  --bs-btn-active-border-color: #8d2f23;
+}
+
+/* formulario */
+.form-label {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.form-control,
+.form-select {
+  border-color: var(--line-strong);
+  border-radius: 6px;
+  background-color: var(--surface);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(31, 29, 26, 0.08);
+}
+
+.form-check-input:checked {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* avisos, etiquetas y paginacion */
+.alert {
+  border-width: 1px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* aviso informativo lo paso a neutro */
+.alert-info {
+  --bs-alert-bg: var(--wash);
+  --bs-alert-border-color: var(--line);
+  --bs-alert-color: var(--ink-soft);
+}
+
+.badge {
+  padding: 0.35rem 0.7em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--wash) !important;
+  color: var(--ink-soft) !important;
+  font-weight: 400;
+}
+
+.pagination {
+  --bs-pagination-color: var(--ink);
+  --bs-pagination-hover-color: var(--ink);
+  --bs-pagination-hover-bg: var(--wash);
+  --bs-pagination-hover-border-color: var(--line-strong);
+  --bs-pagination-border-color: var(--line);
+  --bs-pagination-disabled-color: var(--ink-faint);
+  --bs-pagination-focus-color: var(--ink);
+  --bs-pagination-focus-bg: var(--wash);
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-border-radius: 6px;
 }

@@ -13,11 +13,11 @@ block content
                   form(action=`/valorar/${imagen.id}` method="POST" class="d-flex align-items-center gap-1")
                     select.form-select.form-select-sm(name="puntuacion" style="width:auto;")
                       option(value="") Tu voto..
-                      option(value="1") ⭐1
-                      option(value="2") ⭐⭐2
-                      option(value="3") ⭐⭐⭐3
-                      option(value="4") ⭐⭐⭐⭐4
-                      option(value="5") ⭐⭐⭐⭐⭐5 
+                      option(value="1") 1
+                      option(value="2") 2
+                      option(value="3") 3
+                      option(value="4") 4
+                      option(value="5") 5 
                     button.btn.btn-sm.btn-outline-warning(type="submit") Votar
                 // me interesa
                 if usuario && !esAutor

@@ -376,3 +376,36 @@ hr {
   --bs-pagination-focus-box-shadow: none;
   --bs-pagination-border-radius: 6px;
 }
+
+
+/* paginas de estado (errores y accesos) */
+.estado {
+  max-width: 34rem;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.estado-codigo {
+  margin-bottom: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.estado-titulo {
+  margin-bottom: 1rem;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+.estado-mensaje {
+  margin-bottom: 2rem;
+  color: var(--ink-soft);
+}
+
+.estado-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}

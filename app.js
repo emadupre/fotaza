@@ -4,6 +4,11 @@ const session = require("express-session");
 const path = require("path");
 const sequelize = require("./config/database");
 const { Usuario } = require("./models");
+const {
+  paginasDeError,
+  noEncontrado,
+  falloInterno,
+} = require("./middlewares/errores");
 
 const app = express();
 
@@ -23,31 +28,43 @@ app.use(
 // middlewares
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-// middleware para pasar los usuarios
+
+// usuario de la sesión para todas las vistas; una cuenta inactivada pierde la sesión al instante
 app.use(async (req, res, next) => {
+  res.locals.usuario = null;
   if (!req.session.usuario) return next();
-  const u = await Usuario.findByPk(req.session.usuario.id, {
-    attributes: ["id", "nombre", "rol", "cuenta_activa"],
-  });
-  if (!u || !u.cuenta_activa) {
-    return req.session.destroy(() => res.redirect("/login"));
+
+  try {
+    const u = await Usuario.findByPk(req.session.usuario.id, {
+      attributes: ["id", "nombre", "rol", "cuenta_activa"],
+    });
+    if (!u || !u.cuenta_activa) {
+      return req.session.destroy(() => res.redirect("/login"));
+    }
+    req.session.usuario = { id: u.id, nombre: u.nombre, rol: u.rol };
+    res.locals.usuario = req.session.usuario; // el layout lo usa para armar el menú
+    next();
+  } catch (error) {
+    next(error);
   }
-  req.session.usuario = { id: u.id, nombre: u.nombre, rol: u.rol };
-  next();
 });
 
+// mensaje de una sola vez (se muestra tras un redirect y se descarta)
 app.use((req, res, next) => {
-  res.locals.usuario = req.session.usuario || null;
-  res.locals.aviso = req.session.aviso || null;
-  delete req.session.aviso;
+  res.locals.aviso = (req.session && req.session.aviso) || null;
+  if (req.session) delete req.session.aviso;
 
+  // si el redirect lleva un aviso, se guarda la sesión ANTES de redirigir
   const redirigir = res.redirect.bind(res);
   res.redirect = (...args) => {
-    if (!req.session.aviso) return redirigir(...args);
+    if (!req.session || !req.session.aviso) return redirigir(...args);
     req.session.save(() => redirigir(...args));
   };
   next();
 });
+
+// convierte los res.status(4xx/5xx).send("texto") en páginas con el diseño del sitio
+app.use(paginasDeError);
 
 // vistas pug
 app.set("view engine", "pug");
@@ -64,19 +81,10 @@ app.use("/", require("./routes/notificacionRoutes"));
 app.use("/", require("./routes/mensajeRoutes"));
 app.use("/", require("./routes/coleccionRoutes"));
 app.use("/", require("./routes/denunciaRoutes"));
-app.use((req, res) => {
-  res.status(404).render("error", {
-    codigo: 404,
-    mensaje: "La pagina que buscas no existe",
-  });
-});
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).render("error", {
-    codigo: 500,
-    mensaje: "Algo salio mal. Probá de nuevo",
-  });
-});
+
+// 404 y 500 (Express 5 envía acá también los errores de funciones async)
+app.use(noEncontrado);
+app.use(falloInterno);
 
 //sync bd y arrancar el servidor
 const PORT = process.env.PORT || 3000;

@@ -1,10 +1,11 @@
 {
   "name": "fotaza",
   "version": "1.0.0",
-  "description": "> Proyecto Final Integrador de Programacion WEB II",
-  "main": "index.js",
+  "description": "Proyecto Final Integrador de Programacion WEB II",
+  "main": "app.js",
   "scripts": {
     "start": "node app.js",
+    "dev": "nodemon app.js",
     "db:init": "node db/init.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -13,7 +14,7 @@
     "url": "git+https://github.com/emadupre/fotaza.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "emadupre",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {

@@ -1,7 +1,17 @@
 extends layout.pug
 
 block content
-  .text-center.py-5
-    h1.display-4= codigo
-    p.lead= mensaje
-    a.btn.btn-primary(href="/") Volver al inicio
+  section.estado
+    p.estado-codigo= codigo
+    h1.estado-titulo= locals.titulo || 'Algo salió mal'
+    if mensaje
+      p.estado-mensaje= mensaje
+    .estado-acciones
+      if pedirLogin
+        a.btn.btn-primary(href="/login") Iniciar sesión
+        a.btn.btn-outline-secondary(href="/registro") Crear cuenta
+      else if volver
+        a.btn.btn-primary(href=volver) Volver
+        a.btn.btn-outline-secondary(href="/") Ir al inicio
+      else
+        a.btn.btn-primary(href="/") Ir al inicio

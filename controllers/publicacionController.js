@@ -114,32 +114,33 @@ exports.verPublicacion = async (req, res) => {
     });
 
     if (!publicacion) {
-      return res.status(400).send("Publicacion no encontrada");
+      return res.status(404).send("Publicación no encontrada");
     }
 
     const sesion = req.session.usuario;
     const esAutor = !!sesion && sesion.id === publicacion.usuario_id;
     const esValidador = !!sesion && sesion.rol === "validador";
 
-    //una publi dada de baja solo la ven el autor y el validador
+    // una publicación dada de baja solo la ven su autor y el validador
     if (publicacion.estado === "baja" && !esAutor && !esValidador) {
-      return res.status(404).send("Publicacion no encontrada");
+      return res.status(404).send("Publicación no encontrada");
     }
 
+    // un anónimo solo ve publicaciones donde NINGUNA imagen tiene copyright
     if (!sesion) {
       const tieneCopyright = publicacion.Imagens.some(
         (img) => img.licencia === "con_copyright",
       );
-      if (!tieneCopyright) {
+      if (tieneCopyright) {
         return res
           .status(403)
           .send(
-            "Esta publicacion tiene imagenes con copyright, inicia sesión para verlas.",
+            "Esta publicación incluye imágenes con copyright. Iniciá sesión para verlas.",
           );
       }
     }
 
-    //comentarios
+    // comentarios de todas las imágenes
     const idsImagenes = publicacion.Imagens.map((img) => img.id);
     const comentarios = await Comentario.findAll({
       where: { imagen_id: idsImagenes, borrado: false },
@@ -150,7 +151,7 @@ exports.verPublicacion = async (req, res) => {
     for (const c of comentarios)
       (comentariosPorImagenes[c.imagen_id] ||= []).push(c);
 
-    // traemos las colecciones del usuario
+    // colecciones del usuario y si la publicación ya está en «Favoritos»
     let coleccionesUsuario = [];
     let favorita = false;
     if (sesion) {
@@ -168,10 +169,11 @@ exports.verPublicacion = async (req, res) => {
       comentariosPorImagenes,
       esAutor,
       coleccionesUsuario,
+      esFavorita: favorita, // con este nombre exacto: es el que lee publicacion.pug
     });
   } catch (error) {
     console.error(error);
-    res.status(500).send("Error al cargar publicacion");
+    res.status(500).send("Error al cargar la publicación");
   }
 };
 
@@ -311,8 +313,8 @@ exports.marcarInteres = async (req, res) => {
     if (!imagen) return res.status(404).send("Imagen no encontrada");
 
     const publicacion = await Publicacion.findByPk(imagen.publicacion_id);
-    if ((!publicacion === publicacion.estado) === "baja") {
-      return res.status(404).send("Publicacion no encontrada");
+    if (!publicacion || publicacion.estado === "baja") {
+      return res.status(404).send("Publicación no encontrada");
     }
     if (publicacion.usuario_id === req.session.usuario.id) {
       return res
@@ -523,37 +525,7 @@ exports.mostrarEditarPublicacion = async (req, res) => {
         .status(403)
         .send("No se puede editar, la publicacion tiene denuncias");
     }
-    const multer = require("multer");
-    const path = require("path");
-
-    //config para el multer y que guarde las imagenes en ->/uploads
-    const storage = multer.diskStorage({
-      destination: (req, file, cb) => {
-        cb(null, "uploads/");
-      },
-      filename: (req, file, cb) => {
-        const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1e9);
-        cb(null, uniqueName + path.extname(file.originalname));
-      },
-    });
-
-    const uploads = multer({
-      storage,
-      limits: { fileSize: 5 * 1024 * 1024 }, // con esto ya defino que el maximo de la imagen sea 5mb para ahorrar espacio en la bd
-      fileFilter: (req, file, cb) => {
-        const tiposPermitidos = /jpeg|jpg|png|gif|webp/;
-        const ext = tiposPermitidos.test(
-          path.extname(file.originalname).toLowerCase(),
-        );
-        const mime = tiposPermitidos.test(file.mimetype);
-        if (ext && mime) {
-          return cb(null, true);
-        }
-        cb(new Error("Solo imageenes (jpeg, jpg, png, gif, webp)"));
-      },
-    });
-
-    module.exports = uploads;
+    
     res.render("editar_publicacion", { publicacion });
   } catch (error) {
     console.error(error);

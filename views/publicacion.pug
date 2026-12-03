@@ -106,9 +106,10 @@ block content
         p= publicacion.descripcion
 
       //etiquetas
-      if publicacion.Etiquetas && publicacion.Etiquetas.length > 0
+      - var etiquetas = publicacion.Etiquetas || publicacion.Etiqueta || []
+      if etiquetas.length > 0
         .mb-3
-          each etiqueta in publicacion.Etiquetas
+          each etiqueta in etiquetas
             span.badge.bg-secondary.me-1= etiqueta.nombre
 
       hr
